@@ -57,6 +57,15 @@ const Signup = () => {
 
       <div className="auth-container slide-up">
         <div className="auth-card">
+          {loading && (
+            <div className="auth-loading-overlay">
+              <div className="spinner-ring"></div>
+              <div className="loading-text">Registering...</div>
+              <div className="loading-subtext">
+                Please wait while the server warms up. This may take up to 50 seconds on first request.
+              </div>
+            </div>
+          )}
           <div className="auth-header">
             <h2 className="auth-title">Get Started</h2>
             <p className="auth-subtitle">Create a free developer account</p>

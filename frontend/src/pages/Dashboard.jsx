@@ -3,6 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const Dashboard = () => {
   const { user, token, loading, logout } = useAuth();
   const [savedIdeas, setSavedIdeas] = useState([]);
@@ -19,7 +21,7 @@ const Dashboard = () => {
     const fetchSavedIdeas = async () => {
       if (!token) return;
       try {
-        const response = await fetch('http://localhost:5000/api/ai/saved', {
+        const response = await fetch(`${API_BASE}/api/ai/saved`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',

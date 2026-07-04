@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Home.css';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const Home = () => {
   const { token, user } = useAuth();
   
@@ -61,7 +63,7 @@ const Home = () => {
         headers['Authorization'] = `Bearer ${token}`;
       }
 
-      const response = await fetch('http://localhost:5000/api/ai/brainstorm', {
+      const response = await fetch(`${API_BASE}/api/ai/brainstorm`, {
         method: 'POST',
         headers,
         body: JSON.stringify({ businessName, industry }),
@@ -93,7 +95,7 @@ const Home = () => {
 
     try {
       setContactStatus({ type: '', text: '' });
-      const response = await fetch('http://localhost:5000/api/contact', {
+      const response = await fetch(`${API_BASE}/api/contact`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
